@@ -8,14 +8,16 @@ def press(value):
     display.insert(tk.END,value)
 def calculator():
     try:
-        result=eval(display.get())
+        expression=display.get().replace("%","/100")
+        result=eval(expression)
         display.delete(0,tk.END)
         display.insert(0,result)
     except:
         display.delete(0,tk.END)
-        display.insert(0,"Errors")
+        display.insert(0,"error")
     def clear():
         display.delete(0,tk.END)
+    
 button7=tk.Button(window,text="7",width=5,height=2,
                   command=lambda:
                   press("7"))
@@ -46,7 +48,10 @@ button1=tk.Button(window,text="1",width=5,height=2,command=lambda:
 button1.grid(row=3,column=2,padx=5,pady=5)
 divide=tk.Button(window,text="/",width=5,height=2,
                  command=lambda:
-                                press("%"))
+                                press("/"))
+buttonpercent=tk.Button(window,text="%",width=5,
+                        height=2,command=lambda:press("%"))
+buttonpercent.grid(row=4,column=0,padx=5,pady=5)
 button_dot=tk.Button(window,text=".",width=5,height=2,
                      command=lambda:press("."))
 button_dot.grid(row=4,column=1,padx=5,pady=5)
